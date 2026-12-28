@@ -27,10 +27,12 @@ A simulation covers aggregates used as outcomes, covariates, and on both sides o
 a regression. It varies record count, diffuse versus concentrated loadings, and
 the number of items. Each design has 1,000 repetitions of item predictions and
 verification. Results report coefficient bias, empirical standard deviation,
-mean estimated SE, and coverage. Item correction reduces bias in these examples,
-but normal intervals can under-cover with influential or few items. The simulation
-includes an oracle covariance comparator to separate variance estimation from
-linearization and nonnormality.
+mean estimated SE, and coverage. Item correction reduced
+absolute empirical bias in 17 of 18 comparisons. In the diffuse 800-record
+panel with both sides constructed, bias went from −0.00105 to +0.00186.
+Normal intervals can under-cover with influential or few items. The oracle
+intervals use both the true conditional moment covariance and the derivative
+at the true moments. Even these intervals can under-cover.
 
 Two browsing illustrations provide empirical context. The observed June 2022
 YouGov person-domain matrix shows reuse and visit concentration. Deliberately
