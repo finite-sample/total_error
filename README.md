@@ -101,13 +101,17 @@ configuration and this README.
 
 ## Reproduce
 
-Requires R with `MASS`, `Matrix`, `digest`, `rmarkdown`, `knitr`, and `lintr`,
+Requires R with `MASS`, `Matrix`, `digest`, `dplyr`, `ggplot2`, `kableExtra`,
+`rmarkdown`, `knitr`, and `lintr`,
 Pandoc, and a LaTeX installation with `latexmk`, BibTeX, `natbib`, `microtype`, `booktabs`,
 `amsthm`, and Latin Modern fonts. The full lint target also needs Python 3 with
 `black`, `isort`, and `flake8`. Install missing R packages with:
 
 ```r
-install.packages(c("MASS", "Matrix", "digest", "rmarkdown", "knitr", "lintr"))
+install.packages(c(
+  "MASS", "Matrix", "digest", "dplyr", "ggplot2", "kableExtra",
+  "rmarkdown", "knitr", "lintr"
+))
 ```
 
 ```sh

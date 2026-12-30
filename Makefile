@@ -37,7 +37,7 @@ test:
 	Rscript tests/test_regression_inference.R
 
 lint:
-	Rscript -e 'source("R/audit_bounds.R"); files <- c("docs/sim_total_error.Rmd", list.files(c("R", "scripts", "tests"), pattern = "[.]R$$", full.names = TRUE)); issues <- unlist(lapply(files, lintr::lint), recursive = FALSE); if (length(issues)) { print(issues); quit(status = 1) }'
+	Rscript -e 'source("R/audit_bounds.R"); source("R/exhibits.R"); files <- c("docs/sim_total_error.Rmd", list.files(c("R", "scripts", "tests"), pattern = "[.]R$$", full.names = TRUE)); issues <- unlist(lapply(files, lintr::lint), recursive = FALSE); if (length(issues)) { print(issues); quit(status = 1) }'
 	python3 -m black --check scripts/build_adult_input.py
 	python3 -m isort --check-only scripts/build_adult_input.py
 	python3 -m flake8 scripts/build_adult_input.py

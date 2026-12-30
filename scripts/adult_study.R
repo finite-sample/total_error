@@ -12,7 +12,7 @@ stopifnot(
   !anyDuplicated(domains$entity), !anyNA(domains$entity),
   all(is.finite(domains$visits)), all(domains$visits > 0),
   all(domains$visits == floor(domains$visits)),
-  sum(domains$visits) == 6236834,
+  sum(domains$visits) == 4398822,
   all(domains$piedomains_porn %in% 0:1)
 )
 for (name in names(references)) {

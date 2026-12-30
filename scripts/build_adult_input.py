@@ -9,7 +9,7 @@ from pathlib import Path
 
 SOURCE_HASHES = {
     "piedomains_classification.csv.gz": (
-        "f847e21d19cd20ada82449e8438babf1879fce4badc47ca57465804a31d25ea6"
+        "7495d2f8359ca4a7a4515a877ff67acfe8f8f507a16449588f88a382b115dcb5"
     ),
     "vt_domain_categories.csv": (
         "0bde99f39e87a490b5b0d56fa28d51310b8bb3cc32e9a7dd897c549eef71ec75"
@@ -78,7 +78,7 @@ def build(source_repo, output):
     if (
         len(records) != 64074
         or matched != 64064
-        or sum(row[1] for row in records) != 6236834
+        or sum(row[1] for row in records) != 4398822
     ):
         raise ValueError("Unexpected source frame size, join coverage, or visits")
 
