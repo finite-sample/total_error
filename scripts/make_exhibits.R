@@ -222,7 +222,10 @@ displayed <- audit |>
       method %in% names(method_names)
   ) |>
   dplyr::arrange(head_fraction, budget, match(method, names(method_names)))
-stopifnot(nrow(displayed) == 18)
+stopifnot(
+  nrow(displayed) == 18,
+  !anyDuplicated(displayed[c("head_fraction", "budget", "method")])
+)
 data.frame(
   Design = displayed$design,
   Budget = number(displayed$budget),
