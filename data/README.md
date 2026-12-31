@@ -2,11 +2,13 @@
 
 ## Browsing extract
 
-The three bundled files reproduce the fewlab extract at original local commit
-`e360f6542c0e97c6b8819da6c17d5e08c1543762`, byte-for-byte. That original snapshot
-was not available from GitHub when checked. The author authorized redistribution
+The three bundled files are copies of `benchmarks/data/` in
+[`finite-sample/fewlab`](https://github.com/finite-sample/fewlab). The visits come
+from commit `e2c70745e0a472ef170736a5c45ddb8acb698678`, which counts each page once;
+features and labels are unchanged since `e360f6542c0e97c6b8819da6c17d5e08c1543762`.
+The author authorized redistribution
 in this package on October 4, 2026; reproduction uses these bundled files and
-does not require access to the original branch or another repository.
+does not require access to another repository.
 `manifest.csv` records SHA-256 hashes and the source commit.
 `Rscript scripts/verify_data.R` checks file integrity.
 The source repository's license is retained in `SOURCE_LICENSE`.
@@ -19,7 +21,8 @@ upstream extract documentation for construction from those source releases.
 This package starts from the pinned local extract; it does not claim to
 reproduce its construction or its scanner measurements.
 
-- `visits.csv.gz`: user, entity, visits, duration. Analyses use visit counts.
+- `visits.csv.gz`: user, entity, visits, duration. A visit is one page. Analyses
+  use visit counts.
 - `features.csv.gz`: the upstream demographic design matrix. We retain its coding
   and finite evaluation frame; no population-representative or causal claim is made.
   Reference categories are Male, White, HS or Below, and under 25; all other
@@ -65,8 +68,8 @@ are tested by exact enumeration in `tests/test_regression_inference.R`.
 
 `adult_domains.csv.gz` is a derived extract of the public
 [`soodoku/adult`](https://github.com/soodoku/adult) repository at commit
-`f25d0c00a733450061c1f260c2890c9873a73d61`. It has 64,074 domains and
-6,236,834 visits from the June 2022 YouGov browsing study. Each row contains a
+`fe4a79a5ed7cb85a7686a54062d647240009b0e2`. It has 64,074 domains and
+4,398,822 page visits from the June 2022 YouGov browsing study. Each row contains a
 SHA-256 domain identifier, its total visits, one Piedomains prediction, and up
 to three recorded provider categories. It contains no user-level records or
 domain names. Missing provider categories remain missing, not negative.
@@ -74,7 +77,7 @@ The domain-name join matches 64,064 of 64,074 Piedomains rows; the remaining
 ten have no provider category.
 
 The source files are `data/piedomains_classification.csv.gz` (SHA-256
-`f847e21d19cd20ada82449e8438babf1879fce4badc47ca57465804a31d25ea6`)
+`7495d2f8359ca4a7a4515a877ff67acfe8f8f507a16449588f88a382b115dcb5`)
 and `data/vt_domain_categories.csv` (SHA-256
 `0bde99f39e87a490b5b0d56fa28d51310b8bb3cc32e9a7dd897c549eef71ec75`).
 The [builder](../scripts/build_adult_input.py) verifies these hashes, joins
