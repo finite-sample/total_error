@@ -2,7 +2,7 @@
 Partition items into strata $h=1,\ldots,H$ before observing their audited
 labels. Sample $n_h$ of the $M_h$ items without replacement. If $K_h$ is the
 unknown number of incorrect predictions and $X_h$ the sampled error count,
-then $X_h\sim\operatorname{Hypergeometric}(M_h,K_h,n_h)$. Assign nonnegative
+then $X_h\sim\operatorname{Hypergeometric}(M_h,K_h,n_h)$. Assign positive
 error budgets $\delta_h$ with $\sum_h\delta_h\leq\delta$. Retain integers $K$
 for which both $\Pr_K(X_h\leq x_h)\geq\delta_h/2$ and
 $\Pr_K(X_h\geq x_h)\geq\delta_h/2$. Their extrema are $\ell_h,u_h$.
@@ -63,6 +63,10 @@ alternative applies Hoeffding's without-replacement inequality
 \citep{hoeffding1963} to each bounded residual mean and sums the stratum
 radii. More efficient weighted audit procedures exist
 \citep{shekhar2023audits}.
+
+The audit comparison and the stratum refinement below use predictions with
+the integer part of 5\% of labels flipped within each reference class, instead
+of the 1\% used for the focal example in Section~\ref{sec:benchmark}.
 
 \begin{figure}[htbp]
 \centering

@@ -5,7 +5,8 @@
 The three bundled files are copies of `benchmarks/data/` in
 [`finite-sample/fewlab`](https://github.com/finite-sample/fewlab). The visits come
 from commit `e2c70745e0a472ef170736a5c45ddb8acb698678`, which counts each page once;
-features and labels are unchanged since `e360f6542c0e97c6b8819da6c17d5e08c1543762`.
+features come from `ddc4f84f49e4b65df0410772f7076728e63e994f`, which groups ages as of
+2022; labels are unchanged since `e360f6542c0e97c6b8819da6c17d5e08c1543762`.
 The author authorized redistribution
 in this package on October 4, 2026; reproduction uses these bundled files and
 does not require access to another repository.
@@ -26,10 +27,10 @@ reproduce its construction or its scanner measurements.
 - `features.csv.gz`: the upstream demographic design matrix. We retain its coding
   and finite evaluation frame; no population-representative or causal claim is made.
   Reference categories are Male, White, HS or Below, and under 25; all other
-  displayed indicators are relative to these omitted categories. The age names
-  are inherited from the source coding, not recomputed at June 2022: birth-year
-  intervals (1929,1958], (1958,1973], (1973,1988], (1988,1998], and
-  (1998,2003] are labeled 65+, 50–64, 35–49, 25–34, and under 25.
+  displayed indicators are relative to these omitted categories. Age groups use the
+  age reached in 2022, the year of observation: birth-year intervals (1929,1957],
+  (1957,1972], (1972,1987], (1987,1997], and (1997,2003] are labeled 65+, 50–64,
+  35–49, 25–34, and under 25.
 - `labels.csv.gz`: seven recorded scanner measures. The analysis uses an indicator
   of a positive value for each measure. This dichotomizes `ddg_join_ads` and
   `third_party_cookies`; the other five columns are already binary.
