@@ -24,11 +24,11 @@ The record HC method attaches HC0 SEs to the uncorrected proxy regression.
 Those intervals concern the proxy fit under its usual sampling
 interpretation; here we evaluate their use for the complete-label target.
 The item-audit method corrects the regression moments and estimates their
-joint covariance. An oracle version uses the same corrected estimate and
-the true conditional moment covariance, with the regression derivative
-evaluated at the true moments. It isolates variance estimation from
-linearization and distributional failures and is not a feasible comparator
-for an application without complete labels.
+joint covariance. An oracle version keeps the corrected coefficient but
+uses the true conditional moment covariance and evaluates the regression
+derivative at the true moments. For a ratio, both inputs to the standard
+error change, so a coverage difference cannot be attributed to covariance
+estimation alone. The oracle requires complete labels.
 
 \begin{table}[htbp]
 \centering\small
